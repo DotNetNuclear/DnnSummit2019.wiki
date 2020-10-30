@@ -1,10 +1,11 @@
 # Code changes
 
-`***************************************************************************
+`
+/***************************************************************************
 **
 ** MenuControllerTests.cs
 **
-***************************************************************************
+***************************************************************************/
 
 [TestMethod]
 public void Edit_SavingItemWithSameName_DuplicateNameNotAllowed()
@@ -32,14 +33,15 @@ public void Edit_SavingItemWithSameName_DuplicateNameNotAllowed()
 	Assert.AreEqual(results.First().ErrorMessage, "An item with this name already exists.");
 }`
 
-`***************************************************************************
+`
+/***************************************************************************
 **
 ** Models/MenuItem.cs
 **
-***************************************************************************
+***************************************************************************/
 public class MenuItem : IMenuItem, IValidatableObject
 
-...
+//...
 
 public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
 {
