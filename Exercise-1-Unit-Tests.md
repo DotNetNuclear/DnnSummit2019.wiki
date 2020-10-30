@@ -1,10 +1,6 @@
 # Code changes
 
-***************************************************************************
-**
-** MenuControllerTests.cs
-**
-***************************************************************************
+## MenuControllerTests.cs
 
 [TestMethod]
 public void Edit_SavingItemWithSameName_DuplicateNameNotAllowed()
@@ -31,30 +27,3 @@ public void Edit_SavingItemWithSameName_DuplicateNameNotAllowed()
 	Assert.AreEqual(results.Count(), 1);
 	Assert.AreEqual(results.First().ErrorMessage, "An item with this name already exists.");
 }
-
-
-***************************************************************************
-**
-** Models/MenuItem.cs
-**
-***************************************************************************
-public class MenuItem : IMenuItem, IValidatableObject
-
-...
-
-public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
-{
-	if (_menuItemLookupRepo == null)
-	{
-		_menuItemLookupRepo = new MenuItemRepository();
-	}
-
-	var items = _menuItemLookupRepo.GetItems(ModuleId);
-	bool nameExistsOnOtherItem = items.Any(i => i.MenuItemId != MenuItemId && 
-							i.Name.Equals(Name, StringComparison.CurrentCultureIgnoreCase));
-	if (nameExistsOnOtherItem)
-	{
-		yield return new ValidationResult("An item with this name already exists.", new[] { nameof(Name) });
-	}
-}
-
